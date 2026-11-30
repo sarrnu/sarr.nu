@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>sarr.nu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c1b19;--mute:#6b6861;--line:#e4e2dd;--rule:#1c1b19}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#262624;--ink:#ecebe6;--mute:#a3a098;--line:#3d3c37;--rule:#ecebe6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#262624;--ink:#ecebe6;--mute:#a3a098;--line:#3d3c37;--rule:#ecebe6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;transition:background .2s,color .2s}
+.page{min-height:100%;display:flex;flex-direction:column;max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav{display:flex;align-items:baseline;gap:8px 20px;padding:16px 0 14px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);flex-wrap:wrap;margin-top:max(16px,env(safe-area-inset-top,0px))}
+.wm{font-weight:800;font-size:17px;letter-spacing:-.01em;color:inherit;text-decoration:none}
+.grp{margin-left:auto;display:flex;gap:12px}
+.nav button{font:inherit;font-size:14px;background:none;border:0;padding:6px 0;color:var(--mute);cursor:pointer;min-height:32px}
+.nav button[aria-pressed=true]{color:var(--ink);font-weight:600}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 0}
+.go{font-size:17px;font-weight:600;color:var(--mute);text-decoration:none}
+.go[href]{cursor:pointer}.go[href]:hover{color:var(--ink)}
+.contact{display:flex;gap:22px;justify-content:center;padding:20px 0 max(28px,env(safe-area-inset-bottom,0px))}
+.contact a{color:var(--mute);display:grid;place-items:center;width:32px;height:32px}
+.contact a:hover{color:var(--ink)}
+.contact svg{width:20px;height:20px;fill:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="nav">
+  <a class="wm" href="/hi/">sarr.nu</a>
+  <div class="grp" role="group" aria-label="Theme"><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div>
+</header>
+<main>
+  <!-- Para activarlo más adelante, añade href="/search/" dentro de esta etiqueta <a> -->
+  <a class="go">/search</a>
+</main>
+<nav class="contact" aria-label="Contact">
+  <a href="https://orcid.org/0000-0002-3481-2520" rel="me noopener" target="_blank" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><g fill="var(--bg)"><circle cx="7.4" cy="6.9" r="1.15"/><rect x="6.5" y="9.3" width="1.8" height="8.4"/></g><path d="M11.3 9.2h2.3a4.25 4.25 0 0 1 0 8.5h-2.3z" fill="none" stroke="var(--bg)" stroke-width="1.8"/></svg></a>
+  <a href="https://www.linkedin.com/in/saranunezdelgado/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+  <a href="https://x.com/sarrnu" rel="me noopener" target="_blank" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg></a>
+</nav>
+</div>
+<script>
+(function(){
+function set(t){if(t)document.documentElement.setAttribute('data-theme',t);var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',(x.dataset.t==='dark')===d)})}
+document.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(){set(x.dataset.t);try{localStorage.setItem('sarrnu.theme',x.dataset.t)}catch(e){}}});
+var s=null;try{s=localStorage.getItem('sarrnu.theme')}catch(e){}
+set(s==='light'||s==='dark'?s:null);
+})();
+</script>
+</body>
+</html>
